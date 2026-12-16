@@ -1,0 +1,6 @@
+{
+  "name": "KarachiLux Concierge",
+  "description": "Private hospitality, VIP event concierge, and executive chauffeur coordination in Karachi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

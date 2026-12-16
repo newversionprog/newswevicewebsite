@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found (404) | KarachiLux Concierge</title>
+    <meta
+      name="description"
+      content="The requested page on KarachiLux Concierge could not be found. Return to the homepage or explore our gallery, services, and enquiry desk."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Playfair+Display:wght@500;700&family=Roboto+Slab:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-container header-inner">
+        <a href="/" class="brand-mark" aria-label="KarachiLux Concierge Home">
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="10" fill="#141414" stroke="#d1ab30" stroke-width="2.5" />
+            <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#d1ab30" font-family="Georgia, serif" font-weight="700" font-size="25">KL</text>
+          </svg>
+          <span>KarachiLux Concierge</span>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Main menu">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/gallery/" class="nav-link">Gallery</a>
+          <a href="/about-us/" class="nav-link">About Us</a>
+          <a href="/contact/" class="nav-link">Contact</a>
+          <a href="/blog/" class="nav-link">Blog</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="/contact/" class="btn-outline-lux header-cta-desktop">Request Consultation</a>
+          <button
+            id="mobile-menu-toggle"
+            class="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-drawer" aria-label="Mobile menu" hidden>
+        <div class="mobile-drawer-links">
+          <a href="/">Home</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/about-us/">About Us</a>
+          <a href="/contact/">Contact</a>
+          <a href="/blog/">Blog</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="content">
+      <section class="hero-band band-pad min-h-[65vh] flex items-center">
+        <div class="site-container max-w-3xl mx-auto text-center reveal-up is-visible">
+          <p class="kicker-gold">Error 404</p>
+          <h1 class="hero-h1">Page Not Found</h1>
+          <p class="text-lg text-[#d2d2d2] mb-8">
+            The address you requested may have moved or is no longer active on KarachiLux Concierge. Use the links below to return to our main pages or contact our coordination desk directly.
+          </p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="/" class="btn-gold-solid">Return Home</a>
+            <a href="/contact/" class="btn-outline-lux">Contact Desk</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-container text-center">
+        <a href="/" class="brand-mark justify-center mx-auto" aria-label="KarachiLux Concierge Home">
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="10" fill="#141414" stroke="#d1ab30" stroke-width="2.5" />
+            <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#d1ab30" font-family="Georgia, serif" font-weight="700" font-size="25">KL</text>
+          </svg>
+          <span>KarachiLux Concierge</span>
+        </a>
+
+        <ul class="footer-nav" aria-label="Footer navigation">
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us/">About</a></li>
+          <li><a href="/gallery/">Gallery</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/blog/">Blog</a></li>
+        </ul>
+
+        <p class="text-sm text-[#a3a3a3] max-w-xl mx-auto mb-4">
+          KarachiLux Concierge is a dedicated private hospitality, VIP event coordination, and executive chauffeur desk serving Clifton, DHA, and central Karachi.
+        </p>
+        <p class="text-xs text-[#8a8a8a]">
+          &copy; 2026 KarachiLuxConcierge.co. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/site.ts"></script>
+  </body>
+</html>

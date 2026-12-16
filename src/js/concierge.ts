@@ -1,0 +1,64 @@
+export interface EnquiryPayload {
+  fullName: string;
+  email: string;
+  phone: string;
+  district: string;
+  preferredDate: string;
+  serviceType: string;
+  notes: string;
+}
+
+export interface ValidationResult {
+  valid: boolean;
+  errors: Partial<Record<keyof EnquiryPayload, string>>;
+}
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const PHONE_REGEX = /^[+\d][\d\s\-()]{7,18}$/;
+
+export function validateEnquiry(input: EnquiryPayload): ValidationResult {
+  const errors: Partial<Record<keyof EnquiryPayload, string>> = {};
+
+  if (!input.fullName.trim() || input.fullName.trim().length < 2) {
+    errors.fullName = 'Please enter your full name (at least 2 characters).';
+  }
+
+  if (!input.email.trim() || !EMAIL_REGEX.test(input.email.trim())) {
+    errors.email = 'Please enter a valid email address.';
+  }
+
+  if (!input.phone.trim() || !PHONE_REGEX.test(input.phone.trim())) {
+    errors.phone = 'Please enter a valid contact phone number (e.g. +92 300 0000000).';
+  }
+
+  if (!input.district.trim()) {
+    errors.district = 'Please select or enter your preferred Karachi area.';
+  }
+
+  if (!input.preferredDate.trim()) {
+    errors.preferredDate = 'Please select a preferred date for your arrangement.';
+  }
+
+  if (!input.serviceType.trim()) {
+    errors.serviceType = 'Please choose an arrangement category.';
+  }
+
+  if (!input.notes.trim() || input.notes.trim().length < 10) {
+    errors.notes = 'Please include a short note about timing or venue preferences (10+ characters).';
+  }
+
+  return {
+    valid: Object.keys(errors).length === 0,
+    errors,
+  };
+}
+
+export function formatEnquiryReference(input: EnquiryPayload, timestamp = Date.now()): {
+  referenceCode: string;
+  summaryLine: string;
+} {
+  const suffix = String(timestamp).slice(-5);
+  const referenceCode = `KLC-${suffix}`;
+  const summaryLine = `${input.serviceType.trim()} in ${input.district.trim()} on ${input.preferredDate.trim()}`;
+  return {referenceCode, summaryLine};
+}
