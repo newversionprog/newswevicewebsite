@@ -1,4 +1,66 @@
-import {formatEnquiryReference, validateEnquiry, type EnquiryPayload} from './concierge';
+import {formatEnquiryReference, getNextSlideIndex, validateEnquiry, type EnquiryPayload} from './concierge';
+
+function initHeroCarousel(): void {
+  const carousel = document.getElementById('hero-carousel');
+  if (!carousel) return;
+
+  const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+  const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+  const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-hero-prev]');
+  const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-hero-next]');
+  if (slides.length <= 1) return;
+
+  let currentIndex = 0;
+  let timerId: number | null = null;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const setActiveSlide = (nextIndex: number) => {
+    currentIndex = getNextSlideIndex(nextIndex, 0, slides.length);
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle('is-active', idx === currentIndex);
+    });
+    dots.forEach((dot, idx) => {
+      dot.setAttribute('aria-pressed', String(idx === currentIndex));
+    });
+  };
+
+  const stopAutoPlay = () => {
+    if (timerId !== null) {
+      window.clearInterval(timerId);
+      timerId = null;
+    }
+  };
+
+  const startAutoPlay = () => {
+    if (prefersReduced) return;
+    stopAutoPlay();
+    timerId = window.setInterval(() => {
+      setActiveSlide(getNextSlideIndex(currentIndex, 1, slides.length));
+    }, 5200);
+  };
+
+  prevBtn?.addEventListener('click', () => {
+    setActiveSlide(getNextSlideIndex(currentIndex, -1, slides.length));
+    startAutoPlay();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    setActiveSlide(getNextSlideIndex(currentIndex, 1, slides.length));
+    startAutoPlay();
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.addEventListener('click', () => {
+      setActiveSlide(idx);
+      startAutoPlay();
+    });
+  });
+
+  carousel.addEventListener('mouseenter', stopAutoPlay);
+  carousel.addEventListener('mouseleave', startAutoPlay);
+
+  startAutoPlay();
+}
 
 function initMobileNavigation(): void {
   const toggleBtn = document.getElementById('mobile-menu-toggle');
@@ -193,6 +255,7 @@ function escapeHtml(text: string): string {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initHeroCarousel();
   initMobileNavigation();
   initScrollReveal();
   initGalleryLightbox();
