@@ -1,7 +1,5 @@
 import {
-  buildWhatsAppEnquiryUrl,
   formatEnquiryReference,
-  formatWhatsAppPrefillText,
   getNextSlideIndex,
   getSlideTrackTransform,
   validateEnquiry,
@@ -273,37 +271,14 @@ function initContactEnquiryForm(): void {
     }
 
     const {referenceCode, summaryLine} = formatEnquiryReference(payload);
-    const whatsappUrl = buildWhatsAppEnquiryUrl(payload, referenceCode);
-    const prefillPreview = formatWhatsAppPrefillText(payload, referenceCode);
-
     if (statusBanner) {
       statusBanner.removeAttribute('hidden');
       statusBanner.innerHTML = `
-        <p class="font-display text-base font-semibold text-[#d1ab30] mb-1">Opening WhatsApp · Reference ${referenceCode}</p>
-        <p class="text-sm text-[#d2d2d2] mb-3">Thank you, ${escapeHtml(payload.fullName.trim())}. Your enquiry for <strong>${escapeHtml(summaryLine)}</strong> is ready to send to WhatsApp (+92 307 4277717).</p>
-        <pre class="text-xs text-[#a3a3a3] whitespace-pre-wrap bg-[#0d0d0d] border border-white/10 p-3 mb-4 font-mono">${escapeHtml(prefillPreview)}</pre>
-        <a
-          id="whatsapp-direct-link"
-          href="${escapeHtml(whatsappUrl)}"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-gold-solid"
-        >
-          Open WhatsApp Chat
-        </a>
+        <p class="font-display text-base font-semibold text-[#d1ab30] mb-1">Enquiry Logged · Reference ${referenceCode}</p>
+        <p class="text-sm text-[#d2d2d2]">Thank you, ${escapeHtml(payload.fullName.trim())}. Your request for <strong>${escapeHtml(summaryLine)}</strong> has been recorded for coordinator review. You will receive direct confirmation via ${escapeHtml(payload.email.trim())}.</p>
       `;
     }
-
     form.reset();
-
-    const launcher = document.createElement('a');
-    launcher.href = whatsappUrl;
-    launcher.target = '_blank';
-    launcher.rel = 'noopener noreferrer';
-    launcher.style.display = 'none';
-    document.body.appendChild(launcher);
-    launcher.click();
-    launcher.remove();
   });
 }
 
