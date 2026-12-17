@@ -2,7 +2,10 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'url';
 import {defineConfig, type Plugin} from 'vite';
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 const mpaHtmlRoutes: Record<string, string> = {
   '/': 'index.html',
@@ -49,7 +52,7 @@ function mpaDevFallbackPlugin(): Plugin {
 
         const matchedFile = mpaHtmlRoutes[urlPath];
         if (matchedFile) {
-          const fullPath = path.resolve(__dirname, matchedFile);
+          const fullPath = path.resolve(rootDir, matchedFile);
           if (fs.existsSync(fullPath)) {
             const rawHtml = fs.readFileSync(fullPath, 'utf-8');
             const transformed = await server.transformIndexHtml(req.url, rawHtml);
@@ -61,7 +64,7 @@ function mpaDevFallbackPlugin(): Plugin {
         }
 
         if (!path.extname(urlPath) || urlPath.endsWith('.html')) {
-          const notFoundPath = path.resolve(__dirname, '404.html');
+          const notFoundPath = path.resolve(rootDir, '404.html');
           if (fs.existsSync(notFoundPath)) {
             const rawHtml = fs.readFileSync(notFoundPath, 'utf-8');
             const transformed = await server.transformIndexHtml(req.url, rawHtml);
@@ -92,8 +95,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, 'dist');
-          const srcAssets = path.resolve(__dirname, 'src/assets');
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -104,13 +107,13 @@ export default defineConfig(() => {
     build: {
       rollupOptions: {
         input: {
-          main: path.resolve(__dirname, 'index.html'),
-          gallery: path.resolve(__dirname, 'gallery/index.html'),
-          about: path.resolve(__dirname, 'about-us/index.html'),
-          contact: path.resolve(__dirname, 'contact/index.html'),
-          blog: path.resolve(__dirname, 'blog/index.html'),
-          article: path.resolve(__dirname, 'independent-vs-agency-concierge-karachi/index.html'),
-          notFound: path.resolve(__dirname, '404.html'),
+          main: path.resolve(rootDir, 'index.html'),
+          gallery: path.resolve(rootDir, 'gallery/index.html'),
+          about: path.resolve(rootDir, 'about-us/index.html'),
+          contact: path.resolve(rootDir, 'contact/index.html'),
+          blog: path.resolve(rootDir, 'blog/index.html'),
+          article: path.resolve(rootDir, 'independent-vs-agency-concierge-karachi/index.html'),
+          notFound: path.resolve(rootDir, '404.html'),
         },
       },
     },
@@ -120,7 +123,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(rootDir, '.'),
       },
     },
     server: {
