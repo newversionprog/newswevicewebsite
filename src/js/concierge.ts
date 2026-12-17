@@ -62,3 +62,8 @@ export function formatEnquiryReference(input: EnquiryPayload, timestamp = Date.n
   const summaryLine = `${input.serviceType.trim()} in ${input.district.trim()} on ${input.preferredDate.trim()}`;
   return {referenceCode, summaryLine};
 }
+
+export function getNextSlideIndex(currentIndex: number, step: number, totalSlides: number): number {
+  if (totalSlides <= 0) return 0;
+  return (((currentIndex + step) % totalSlides) + totalSlides) % totalSlides;
+}
