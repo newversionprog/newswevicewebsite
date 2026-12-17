@@ -1,21 +1,33 @@
-import {formatEnquiryReference, getNextSlideIndex, validateEnquiry, type EnquiryPayload} from './concierge';
+import {
+  formatEnquiryReference,
+  getNextSlideIndex,
+  getSlideTrackTransform,
+  validateEnquiry,
+  type EnquiryPayload,
+} from './concierge';
 
 function initHeroCarousel(): void {
   const carousel = document.getElementById('hero-carousel');
   if (!carousel) return;
 
+  const track = carousel.querySelector<HTMLElement>('[data-hero-track]');
   const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-hero-slide]'));
   const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
   const prevBtn = carousel.querySelector<HTMLButtonElement>('[data-hero-prev]');
   const nextBtn = carousel.querySelector<HTMLButtonElement>('[data-hero-next]');
+  const controls = carousel.querySelector<HTMLElement>('.hero-carousel-controls');
   if (slides.length <= 1) return;
 
   let currentIndex = 0;
   let timerId: number | null = null;
+  let touchStartX = 0;
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const setActiveSlide = (nextIndex: number) => {
     currentIndex = getNextSlideIndex(nextIndex, 0, slides.length);
+    if (track) {
+      track.style.transform = getSlideTrackTransform(currentIndex, slides.length);
+    }
     slides.forEach((slide, idx) => {
       slide.classList.toggle('is-active', idx === currentIndex);
     });
@@ -36,7 +48,7 @@ function initHeroCarousel(): void {
     stopAutoPlay();
     timerId = window.setInterval(() => {
       setActiveSlide(getNextSlideIndex(currentIndex, 1, slides.length));
-    }, 5200);
+    }, 4500);
   };
 
   prevBtn?.addEventListener('click', () => {
@@ -56,9 +68,31 @@ function initHeroCarousel(): void {
     });
   });
 
-  carousel.addEventListener('mouseenter', stopAutoPlay);
-  carousel.addEventListener('mouseleave', startAutoPlay);
+  carousel.addEventListener(
+    'touchstart',
+    (event) => {
+      touchStartX = event.changedTouches[0]?.clientX ?? 0;
+    },
+    {passive: true}
+  );
 
+  carousel.addEventListener(
+    'touchend',
+    (event) => {
+      const touchEndX = event.changedTouches[0]?.clientX ?? 0;
+      const deltaX = touchEndX - touchStartX;
+      if (Math.abs(deltaX) > 40) {
+        setActiveSlide(getNextSlideIndex(currentIndex, deltaX < 0 ? 1 : -1, slides.length));
+        startAutoPlay();
+      }
+    },
+    {passive: true}
+  );
+
+  controls?.addEventListener('mouseenter', stopAutoPlay);
+  controls?.addEventListener('mouseleave', startAutoPlay);
+
+  setActiveSlide(0);
   startAutoPlay();
 }
 
