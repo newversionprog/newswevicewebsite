@@ -72,3 +72,27 @@ export function getSlideTrackTransform(index: number, totalSlides: number): stri
   const safeIndex = getNextSlideIndex(index, 0, totalSlides);
   return `translate3d(-${safeIndex * 100}%, 0, 0)`;
 }
+
+export function formatWhatsAppPrefillText(input: EnquiryPayload, referenceCode: string): string {
+  return [
+    'Hello Karachu Escorts,',
+    '',
+    `Hospitality Enquiry (${referenceCode})`,
+    `Name: ${input.fullName.trim()}`,
+    `Email: ${input.email.trim()}`,
+    `Phone: ${input.phone.trim()}`,
+    `District: ${input.district.trim()}`,
+    `Preferred Date: ${input.preferredDate.trim()}`,
+    `Arrangement Type: ${input.serviceType.trim()}`,
+    `Notes: ${input.notes.trim()}`,
+  ].join('\n');
+}
+
+export function buildWhatsAppEnquiryUrl(
+  input: EnquiryPayload,
+  referenceCode: string,
+  whatsappNumber = '923074277717'
+): string {
+  const text = formatWhatsAppPrefillText(input, referenceCode);
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+}
