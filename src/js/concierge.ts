@@ -67,3 +67,8 @@ export function getNextSlideIndex(currentIndex: number, step: number, totalSlide
   if (totalSlides <= 0) return 0;
   return (((currentIndex + step) % totalSlides) + totalSlides) % totalSlides;
 }
+
+export function getSlideTrackTransform(index: number, totalSlides: number): string {
+  const safeIndex = getNextSlideIndex(index, 0, totalSlides);
+  return `translate3d(-${safeIndex * 100}%, 0, 0)`;
+}
