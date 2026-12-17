@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateEnquiry, formatEnquiryReference, getNextSlideIndex, type EnquiryPayload} from './concierge';
+import {
+  validateEnquiry,
+  formatEnquiryReference,
+  getNextSlideIndex,
+  getSlideTrackTransform,
+  type EnquiryPayload,
+} from './concierge';
 
 const validPayload: EnquiryPayload = {
   fullName: 'Tariq Mahmood',
@@ -53,4 +59,11 @@ test('getNextSlideIndex wraps cleanly forward, backward, and handles zero total'
   assert.equal(getNextSlideIndex(0, -1, 4), 3);
   assert.equal(getNextSlideIndex(2, -1, 4), 1);
   assert.equal(getNextSlideIndex(0, 1, 0), 0);
+});
+
+test('getSlideTrackTransform computes normalized percentage offset', () => {
+  assert.equal(getSlideTrackTransform(0, 4), 'translate3d(-0%, 0, 0)');
+  assert.equal(getSlideTrackTransform(2, 4), 'translate3d(-200%, 0, 0)');
+  assert.equal(getSlideTrackTransform(4, 4), 'translate3d(-0%, 0, 0)');
+  assert.equal(getSlideTrackTransform(1, 0), 'translate3d(-0%, 0, 0)');
 });
