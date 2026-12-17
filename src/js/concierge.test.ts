@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateEnquiry, formatEnquiryReference, type EnquiryPayload} from './concierge';
+import {validateEnquiry, formatEnquiryReference, getNextSlideIndex, type EnquiryPayload} from './concierge';
 
 const validPayload: EnquiryPayload = {
   fullName: 'Tariq Mahmood',
@@ -45,4 +45,12 @@ test('formatEnquiryReference produces deterministic code and summary', () => {
     formatted.summaryLine,
     'Private Dining & Hospitality in Clifton Block 5 on 2026-12-22'
   );
+});
+
+test('getNextSlideIndex wraps cleanly forward, backward, and handles zero total', () => {
+  assert.equal(getNextSlideIndex(0, 1, 4), 1);
+  assert.equal(getNextSlideIndex(3, 1, 4), 0);
+  assert.equal(getNextSlideIndex(0, -1, 4), 3);
+  assert.equal(getNextSlideIndex(2, -1, 4), 1);
+  assert.equal(getNextSlideIndex(0, 1, 0), 0);
 });
