@@ -98,3 +98,4 @@ test('buildHotelWhatsAppUrl and getHotelPrefillFromParams format hotel liaison d
   });
   assert.equal(getHotelPrefillFromParams(''), null);
 });
+ 
