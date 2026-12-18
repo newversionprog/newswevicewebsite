@@ -75,7 +75,7 @@ export function getSlideTrackTransform(index: number, totalSlides: number): stri
 
 export function formatWhatsAppPrefillText(input: EnquiryPayload, referenceCode: string): string {
   return [
-    'Hello Karachu Escorts,',
+    'Hello KarachiLux Concierge,',
     '',
     `Hospitality Enquiry (${referenceCode})`,
     `Name: ${input.fullName.trim()}`,
@@ -95,4 +95,30 @@ export function buildWhatsAppEnquiryUrl(
 ): string {
   const text = formatWhatsAppPrefillText(input, referenceCode);
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+}
+
+export function buildHotelWhatsAppUrl(
+  hotelName: string,
+  area: string,
+  whatsappNumber = '923074277717'
+): string {
+  const text = [
+    'Hello KarachiLux Concierge,',
+    '',
+    `I would like to arrange VIP hospitality / chauffeur concierge support at ${hotelName.trim()} (${area.trim()}).`,
+    'Please share availability and coordination details.',
+  ].join('\n');
+  return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+}
+
+export function getHotelPrefillFromParams(search: string): {
+  district: string;
+  notes: string;
+} | null {
+  const params = new URLSearchParams(search);
+  const hotel = params.get('hotel')?.trim();
+  if (!hotel) return null;
+  const district = params.get('district')?.trim() || '';
+  const notes = `Concierge arrangement request for ${hotel}. Please confirm availability for chauffeur transfer, dining reservation, or guest liaison.`;
+  return {district, notes};
 }
