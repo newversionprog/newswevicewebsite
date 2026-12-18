@@ -103,9 +103,9 @@ export function buildHotelWhatsAppUrl(
   whatsappNumber = '923074277717'
 ): string {
   const text = [
-    'Hello KarachiLux Concierge,',
+    'Hello Escortskarachi,',
     '',
-    `I would like to arrange VIP hospitality / chauffeur concierge support at ${hotelName.trim()} (${area.trim()}).`,
+    `I would like to arrange VIP Escort / chauffeur concierge support at ${hotelName.trim()} (${area.trim()}).`,
     'Please share availability and coordination details.',
   ].join('\n');
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
@@ -116,9 +116,11 @@ export function getHotelPrefillFromParams(search: string): {
   notes: string;
 } | null {
   const params = new URLSearchParams(search);
-  const hotel = params.get('hotel')?.trim();
-  if (!hotel) return null;
+  const hotel = params.get('hotel')?.trim() || '';
   const district = params.get('district')?.trim() || '';
-  const notes = `Concierge arrangement request for ${hotel}. Please confirm availability for chauffeur transfer, dining reservation, or guest liaison.`;
+  if (!hotel && !district) return null;
+  const notes = hotel
+    ? `Concierge arrangement request for ${hotel}. Please confirm availability for chauffeur transfer, dining reservation, or guest liaison.`
+    : '';
   return {district, notes};
 }
