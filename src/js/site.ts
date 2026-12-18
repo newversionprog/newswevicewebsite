@@ -2,6 +2,7 @@ import {
   buildWhatsAppEnquiryUrl,
   formatEnquiryReference,
   formatWhatsAppPrefillText,
+  getHotelPrefillFromParams,
   getNextSlideIndex,
   getSlideTrackTransform,
   validateEnquiry,
@@ -209,6 +210,18 @@ function initContactEnquiryForm(): void {
     'serviceType',
     'notes',
   ];
+
+  const hotelPrefill = getHotelPrefillFromParams(window.location.search);
+  if (hotelPrefill) {
+    const districtEl = form.elements.namedItem('district') as HTMLSelectElement | null;
+    const notesEl = form.elements.namedItem('notes') as HTMLTextAreaElement | null;
+    if (districtEl && hotelPrefill.district) {
+      districtEl.value = hotelPrefill.district;
+    }
+    if (notesEl && !notesEl.value.trim()) {
+      notesEl.value = hotelPrefill.notes;
+    }
+  }
 
   const clearFieldErrors = () => {
     fieldNames.forEach((name) => {
