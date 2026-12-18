@@ -333,3 +333,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initGalleryLightbox();
   initContactEnquiryForm();
 });
+ 
