@@ -5,6 +5,10 @@ import {
   formatEnquiryReference,
   getNextSlideIndex,
   getSlideTrackTransform,
+  formatWhatsAppPrefillText,
+  buildWhatsAppEnquiryUrl,
+  buildHotelWhatsAppUrl,
+  getHotelPrefillFromParams,
   type EnquiryPayload,
 } from './concierge';
 
@@ -66,4 +70,31 @@ test('getSlideTrackTransform computes normalized percentage offset', () => {
   assert.equal(getSlideTrackTransform(2, 4), 'translate3d(-200%, 0, 0)');
   assert.equal(getSlideTrackTransform(4, 4), 'translate3d(-0%, 0, 0)');
   assert.equal(getSlideTrackTransform(1, 0), 'translate3d(-0%, 0, 0)');
+});
+
+test('buildWhatsAppEnquiryUrl encodes all form fields into prefilled WhatsApp URL', () => {
+  const text = formatWhatsAppPrefillText(validPayload, 'KLC-12345');
+  assert.match(text, /Hospitality Enquiry \(KLC-12345\)/);
+  assert.match(text, /Name: Tariq Mahmood/);
+  assert.match(text, /District: Clifton Block 5/);
+
+  const url = buildWhatsAppEnquiryUrl(validPayload, 'KLC-12345');
+  assert.ok(url.startsWith('https://wa.me/923074277717?text='));
+  const decoded = decodeURIComponent(url.split('?text=')[1]);
+  assert.equal(decoded, text);
+});
+
+test('buildHotelWhatsAppUrl and getHotelPrefillFromParams format hotel liaison details', () => {
+  const url = buildHotelWhatsAppUrl('Pearl-Continental Hotel Karachi', 'Club Road, Civil Lines');
+  assert.ok(url.startsWith('https://wa.me/923074277717?text='));
+  const decoded = decodeURIComponent(url.split('?text=')[1]);
+  assert.match(decoded, /Pearl-Continental Hotel Karachi/);
+  assert.match(decoded, /Club Road, Civil Lines/);
+
+  const prefill = getHotelPrefillFromParams('?hotel=Marriott+Hotel+Karachi&district=Club+Road+%2F+Saddar');
+  assert.deepEqual(prefill, {
+    district: 'Club Road / Saddar',
+    notes: 'Concierge arrangement request for Marriott Hotel Karachi. Please confirm availability for chauffeur transfer, dining reservation, or guest liaison.',
+  });
+  assert.equal(getHotelPrefillFromParams(''), null);
 });
