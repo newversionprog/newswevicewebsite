@@ -96,6 +96,10 @@ test('buildHotelWhatsAppUrl and getHotelPrefillFromParams format hotel liaison d
     district: 'Club Road / Saddar',
     notes: 'Concierge arrangement request for Marriott Hotel Karachi. Please confirm availability for chauffeur transfer, dining reservation, or guest liaison.',
   });
+
+  assert.deepEqual(getHotelPrefillFromParams('?district=DHA+Phase+1-8'), {
+    district: 'DHA Phase 1-8',
+    notes: '',
+  });
   assert.equal(getHotelPrefillFromParams(''), null);
 });
- 
