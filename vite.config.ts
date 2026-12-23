@@ -45,7 +45,9 @@ function mpaDevFallbackPlugin(): Plugin {
           urlPath.startsWith('/node_modules/') ||
           urlPath === '/favicon.svg' ||
           urlPath === '/robots.txt' ||
-          urlPath === '/sitemap.xml'
+          urlPath === '/sitemap.xml' ||
+          urlPath === '/site.webmanifest' ||
+          urlPath === '/llms.txt'
         ) {
           return next();
         }
