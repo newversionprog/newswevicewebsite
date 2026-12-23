@@ -1,38 +1,89 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
-    <loc>https://karachiluxconcierge.co/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://escortskarachi.co/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/hero-concierge-lounge.webp</image:loc>
+      <image:title>Escorts Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/welcome-hospitality-suite.webp</image:loc>
+      <image:title>Private Dining escort in Clifton Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/about-executive-arrival.webp</image:loc>
+      <image:title>Executive escorts in karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-private-dining.webp</image:loc>
+      <image:title>Executive Private escorts Suite Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-vip-transfer.webp</image:loc>
+      <image:title>VIP Reception Lounge Club Road Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-coastal-terrace.webp</image:loc>
+      <image:title>Coastal Terrace Hospitality DHA Phase 8 Karachi</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://karachiluxconcierge.co/gallery/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://escortskarachi.co/gallery/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-private-dining.webp</image:loc>
+      <image:title>Private Dining Suite Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-vip-transfer.webp</image:loc>
+      <image:title>VIP Reception Lounge Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/gallery-coastal-terrace.webp</image:loc>
+      <image:title>Coastal Terrace Reception Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/hero-concierge-lounge.webp</image:loc>
+      <image:title>Executive Lounge Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/about-executive-arrival.webp</image:loc>
+      <image:title>Executive Escorts in Karachi</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://escortskarachi.co/assets/images/welcome-hospitality-suite.webp</image:loc>
+      <image:title>Escorts in Suite Hotels Karachi</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://escortskarachi.co/about-us/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://karachiluxconcierge.co/about-us/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://karachiluxconcierge.co/contact/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://escortskarachi.co/contact/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://karachiluxconcierge.co/blog/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://escortskarachi.co/blog/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://karachiluxconcierge.co/independent-vs-agency-concierge-karachi/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://escortskarachi.co/independent-vs-agency-concierge-karachi/</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
