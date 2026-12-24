@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://karachiluxconcierge.co/sitemap.xml
+Sitemap: https://escortskarachi.co/sitemap.xml
