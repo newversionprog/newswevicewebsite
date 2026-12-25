@@ -25,6 +25,9 @@ const mpaHtmlRoutes: Record<string, string> = {
   '/independent-vs-agency-concierge-karachi': 'independent-vs-agency-concierge-karachi/index.html',
   '/independent-vs-agency-concierge-karachi/': 'independent-vs-agency-concierge-karachi/index.html',
   '/independent-vs-agency-concierge-karachi/index.html': 'independent-vs-agency-concierge-karachi/index.html',
+  '/marriott-and-pc-hotel-karachi': 'marriott-and-pc-hotel-karachi/index.html',
+  '/marriott-and-pc-hotel-karachi/': 'marriott-and-pc-hotel-karachi/index.html',
+  '/marriott-and-pc-hotel-karachi/index.html': 'marriott-and-pc-hotel-karachi/index.html',
   '/404': '404.html',
   '/404.html': '404.html',
 };
@@ -115,6 +118,7 @@ export default defineConfig(() => {
           contact: path.resolve(rootDir, 'contact/index.html'),
           blog: path.resolve(rootDir, 'blog/index.html'),
           article: path.resolve(rootDir, 'independent-vs-agency-concierge-karachi/index.html'),
+          hotelGuide: path.resolve(rootDir, 'marriott-and-pc-hotel-karachi/index.html'),
           notFound: path.resolve(rootDir, '404.html'),
         },
       },
