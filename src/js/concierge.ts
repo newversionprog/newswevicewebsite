@@ -58,7 +58,7 @@ export function formatEnquiryReference(input: EnquiryPayload, timestamp = Date.n
   summaryLine: string;
 } {
   const suffix = String(timestamp).slice(-5);
-  const referenceCode = `KLC-${suffix}`;
+  const referenceCode = `EK-${suffix}`;
   const summaryLine = `${input.serviceType.trim()} in ${input.district.trim()} on ${input.preferredDate.trim()}`;
   return {referenceCode, summaryLine};
 }
@@ -75,9 +75,9 @@ export function getSlideTrackTransform(index: number, totalSlides: number): stri
 
 export function formatWhatsAppPrefillText(input: EnquiryPayload, referenceCode: string): string {
   return [
-    'Hello KarachiLux Concierge,',
+    'Hello Escorts Karachi,',
     '',
-    `Hospitality Enquiry (${referenceCode})`,
+    `Escorts Karachi Enquiry (${referenceCode})`,
     `Name: ${input.fullName.trim()}`,
     `Email: ${input.email.trim()}`,
     `Phone: ${input.phone.trim()}`,
@@ -103,10 +103,10 @@ export function buildHotelWhatsAppUrl(
   whatsappNumber = '923074277717'
 ): string {
   const text = [
-    'Hello Escortskarachi,',
+    'Hello Escorts Karachi,',
     '',
-    `I would like to arrange VIP Escort / chauffeur concierge support at ${hotelName.trim()} (${area.trim()}).`,
-    'Please share availability and coordination details.',
+    `I would like to check VIP escort availability at ${hotelName.trim()} (${area.trim()}).`,
+    'Please share current availability, timing, and booking details.',
   ].join('\n');
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
@@ -120,7 +120,7 @@ export function getHotelPrefillFromParams(search: string): {
   const district = params.get('district')?.trim() || '';
   if (!hotel && !district) return null;
   const notes = hotel
-    ? `Concierge arrangement request for ${hotel}. Please confirm availability for chauffeur transfer, dining reservation, or guest liaison.`
+    ? `Escort availability request for ${hotel}. Please confirm available options, timing, and meeting details.`
     : '';
   return {district, notes};
 }
