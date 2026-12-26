@@ -69,7 +69,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Typography system matching Escorts Karachi hierarchy */
+/* Typography system matching KarachiLux hierarchy */
 .font-display {
   font-family: var(--font-display);
 }
