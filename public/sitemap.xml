@@ -1,35 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-       <loc>https://www.escortskarachi.co/</loc>
-       <lastmod>2026-12-24T08:58:54+00:00</lastmod>
-       <priority>1.0000</priority>
+    <loc>https://escortskarachi.co/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
   </url>
   <url>
-       <loc>https://www.escortskarachi.co/sitemap.xml</loc>
-       <lastmod>2026-12-24T08:58:54+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://escortskarachi.co/gallery/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://www.escortskarachi.co/gallery/</loc>
-       <lastmod>2026-12-24T08:58:54+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://escortskarachi.co/about-us/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://www.escortskarachi.co/about-us/</loc>
-       <lastmod>2026-12-24T08:58:54+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://escortskarachi.co/contact/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://www.escortskarachi.co/contact/</loc>
-       <lastmod>2026-12-24T08:58:54+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://escortskarachi.co/blog/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://www.escortskarachi.co/blog/</loc>
-       <lastmod>2026-12-24T08:58:54+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://escortskarachi.co/independent-vs-agency-concierge-karachi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://escortskarachi.co/marriott-and-pc-hotel-karachi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

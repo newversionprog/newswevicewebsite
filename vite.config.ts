@@ -42,6 +42,15 @@ function mpaDevFallbackPlugin(): Plugin {
         }
         const urlPath = req.url.split('?')[0];
         if (
+          urlPath === '/independent-vs-agency-escorts-karachi' ||
+          urlPath === '/independent-vs-agency-escorts-karachi/'
+        ) {
+          res.statusCode = 301;
+          res.setHeader('Location', '/independent-vs-agency-concierge-karachi/');
+          res.end();
+          return;
+        }
+        if (
           urlPath.startsWith('/@') ||
           urlPath.startsWith('/src/') ||
           urlPath.startsWith('/assets/') ||
