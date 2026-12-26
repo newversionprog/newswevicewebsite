@@ -50,7 +50,7 @@ test('validateEnquiry flags empty fields and malformed email/phone', () => {
 
 test('formatEnquiryReference produces deterministic code and summary', () => {
   const formatted = formatEnquiryReference(validPayload, 1797453699999);
-  assert.equal(formatted.referenceCode, 'KLC-99999');
+  assert.equal(formatted.referenceCode, 'EK-99999');
   assert.equal(
     formatted.summaryLine,
     'Private Dining & Hospitality in Clifton Block 5 on 2026-12-22'
@@ -73,12 +73,12 @@ test('getSlideTrackTransform computes normalized percentage offset', () => {
 });
 
 test('buildWhatsAppEnquiryUrl encodes all form fields into prefilled WhatsApp URL', () => {
-  const text = formatWhatsAppPrefillText(validPayload, 'KLC-12345');
-  assert.match(text, /Hospitality Enquiry \(KLC-12345\)/);
+  const text = formatWhatsAppPrefillText(validPayload, 'EK-12345');
+  assert.match(text, /Escorts Karachi Enquiry \(EK-12345\)/);
   assert.match(text, /Name: Tariq Mahmood/);
   assert.match(text, /District: Clifton Block 5/);
 
-  const url = buildWhatsAppEnquiryUrl(validPayload, 'KLC-12345');
+  const url = buildWhatsAppEnquiryUrl(validPayload, 'EK-12345');
   assert.ok(url.startsWith('https://wa.me/923074277717?text='));
   const decoded = decodeURIComponent(url.split('?text=')[1]);
   assert.equal(decoded, text);
@@ -94,7 +94,7 @@ test('buildHotelWhatsAppUrl and getHotelPrefillFromParams format hotel liaison d
   const prefill = getHotelPrefillFromParams('?hotel=Marriott+Hotel+Karachi&district=Club+Road+%2F+Saddar');
   assert.deepEqual(prefill, {
     district: 'Club Road / Saddar',
-    notes: 'Concierge arrangement request for Marriott Hotel Karachi. Please confirm availability for chauffeur transfer, dining reservation, or guest liaison.',
+    notes: 'Escort availability request for Marriott Hotel Karachi. Please confirm available options, timing, and meeting details.',
   });
 
   assert.deepEqual(getHotelPrefillFromParams('?district=DHA+Phase+1-8'), {
